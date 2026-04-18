@@ -1,0 +1,61 @@
+
+<artifact identifier="moodflow" type="text/html" title="MoodFlow - Interactive Mood-Based Website">
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <base target="_self">
+        <meta charset="UTF-8">  
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MoodFlow - How are you feeling?</title>
+        <meta name="description" content="An interactive website that adapts its design based on your current mood">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+
+    <body>
+        <div class="container">
+        <div class="mood-card">
+            <h1 class="mood-title">How are you feeling right now?</h1>
+            
+            <div class="mood-options" id="moodOptions">
+                <!-- Mood buttons will be rendered here -->
+            </div>
+            
+            <div class="message-display" id="messageDisplay">
+                Select a mood to see a personalized message
+            </div>
+            
+            <div class="stats-section">
+                <h2 class="stats-title">Mood History</h2>
+                <div class="stats-grid" id="statsGrid">
+                    <!-- Stats cards will be rendered here -->
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button class="control-btn reset-btn" id="resetBtn">
+                    <i class="fas fa-redo"></i> Reset Mood
+                </button>
+                <button class="control-btn audio-btn" id="audioToggle">
+                    <i class="fas fa-volume-up"></i> Toggle Audio
+                </button>
+                <button class="control-btn theme-btn" id="themeToggle">
+                    <i class="fas fa-moon"></i> Toggle Dark Mode
+                </button>
+            </div>
+            
+            <div class="audio-control" id="audioControl" style="display: none;">
+                <input type="range" min="0" max="100" value="50" class="volume-slider" id="volumeSlider">
+                <span id="volumeText">Volume: 50%</span>
+            </div>
+        </div>
+    </div>
+
+    <audio id="backgroundAudio" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-tech-house-vibes-130.mp3" type="audio/mpeg">
+    </audio>
+
+        <script src="js/script.js"></script>
+    </body>
+</html>
